@@ -1,0 +1,29 @@
+services:
+  demo_front:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: production
+      args:
+        NODE_ENV: production
+    container_name: demo_front
+    hostname: demo_front
+    ports:
+      - "4301:4301"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      - NODE_ENV=production
+      - TZ=Europe/Moscow
+    networks:
+      - demo-network
+    restart: unless-stopped
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  demo-network:
+    driver: bridge

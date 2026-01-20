@@ -1,0 +1,71 @@
+{
+  "name": "demo-front",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Demo front",
+  "keywords": [
+    "Demo front",
+    "api-testing",
+    "react",
+    "typescript"
+  ],
+  "license": "MIT",
+  "type": "commonjs",
+  "workspaces": [
+    "client"
+  ],
+  "scripts": {
+    "check-all": "npm run type-check && npm run lint",
+    "cleanNode": "rm -rf node_modules ./packages/**/node_modules ./apps/**/node_modules",
+    "client:build": "npm run build --workspace=client",
+    "client:dev": "npm run dev --workspace=client",
+    "client:preview": "npm run preview --workspace=client",
+    "client:test": "npm run test --workspace=client",
+    "client:type-check": "npm run type-check --workspace=client",
+    "dev:client": "npm run client:dev",
+    "dev:server": "npm run server:dev",
+    "format": "npx prettier -w \"./**/*{.ts,.js,.tsx,.jsx,.json,.md}\"",
+    "lint": "npx eslint --fix \"./**/*{.ts,.js,.tsx,.jsx}\"",
+    "type-check": "npm run client:type-check"
+  },
+  "browserslist": {
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ],
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ]
+  },
+  "dependencies": {
+    "dotenv": "^16.3.1",
+    "env-var": "^7.5.0",
+    "tslib": "2.8.0"
+  },
+  "devDependencies": {
+    "@types/next-tick": "^1.0.2",
+    "@types/node": "^22.10.2",
+    "@typescript-eslint/eslint-plugin": "^7.18.0",
+    "@typescript-eslint/parser": "^7.18.0",
+    "eslint": "~8.57.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-import-resolver-typescript": "^3.6.1",
+    "eslint-plugin-import": "^2.31.0",
+    "eslint-plugin-jsx-a11y": "6.10.1",
+    "eslint-plugin-prettier": "^5.0.0",
+    "eslint-plugin-react": "^7.37.2",
+    "eslint-plugin-react-hooks": "5.0.0",
+    "jsonc-eslint-parser": "^2.4.0",
+    "prettier": "^3.4.2",
+    "prettier-plugin-packagejson": "^2.5.19",
+    "typescript": "^5.2.2",
+    "typescript-eslint": "^7.18.0"
+  },
+  "engines": {
+    "node": ">=22.15.0",
+    "npm": ">=11.0.0"
+  }
+}
